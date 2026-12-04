@@ -12,7 +12,7 @@ Game::Game() {
   snake.tail.push_back({snake.head.first + 1, snake.head.second});
   snake.tail.push_back({snake.head.first + 2, snake.head.second});
   snake.direction = {-1, 0};
-  fruit = random_fruit(snake.head,snake.tail);
+  fruit = random_fruit(snake.head, snake.tail);
 }
 
 void Game::update() {
@@ -43,8 +43,7 @@ bool Game::processCollisions() {
   }
 
   if (snake.head == fruit) {
-
-    fruit = random_fruit(snake.head,snake.tail);
+    fruit = random_fruit(snake.head, snake.tail);
     snake.extend = true;
     return false;
   }
@@ -55,16 +54,24 @@ bool Game::processCollisions() {
 void Game::handleKeyDown(SDL_KeyboardEvent key) {
   switch (key.key) {
   case SDLK_W:
-    snake.direction = {0, -1};
+    if (snake.direction.second != 1) {
+      snake.direction = {0, -1};
+    }
     break;
   case SDLK_A:
-    snake.direction = {-1, 0};
+    if (snake.direction.first != 1) {
+      snake.direction = {-1, 0};
+    }
     break;
   case SDLK_S:
-    snake.direction = {0, 1};
+    if (snake.direction.second != -1) {
+      snake.direction = {0, 1};
+    }
     break;
   case SDLK_D:
-    snake.direction = {1, 0};
+    if (snake.direction.first != -1) {
+      snake.direction = {1, 0};
+    }
     break;
   default:
     break;

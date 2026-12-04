@@ -3,15 +3,15 @@
 #include "Game.h"
 #include "SDL3/SDL_events.h"
 #include "SDL3/SDL_init.h"
+#include "SDL3/SDL_log.h"
 #include "SDL3/SDL_main.h"
 #include "SDL3/SDL_render.h"
 #include "SDL3/SDL_timer.h"
-#include "SDL3/SDL_log.h"
 
 struct State {
   SDL_Window *window;
   SDL_Renderer *renderer;
-  Game* game;
+  Game *game;
   Uint64 lastStep;
 };
 
@@ -60,7 +60,6 @@ SDL_AppResult SDL_AppEvent(void *appState, SDL_Event *event) {
 
 SDL_AppResult SDL_AppIterate(void *appState) {
   State *st = (State *)appState;
-  st->game->render(st->renderer);
   Uint64 now = SDL_GetTicks();
   if (now - st->lastStep >= STEP_MS) {
     st->game->update();
@@ -74,6 +73,8 @@ SDL_AppResult SDL_AppIterate(void *appState) {
     }
     st->lastStep = now;
   }
+  st->game->render(st->renderer);
+
   return SDL_APP_CONTINUE;
 }
 
